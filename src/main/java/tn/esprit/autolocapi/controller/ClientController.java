@@ -1,22 +1,27 @@
+
 package tn.esprit.autolocapi.controller;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Client;
+import tn.esprit.autolocapi.dto.request.ClientRequestDto;
+import tn.esprit.autolocapi.dto.response.ClientResponseDto;
 import tn.esprit.autolocapi.service.IClientService;
 
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/client")
+@RequestMapping("/api/clients")
 public class ClientController {
 
     private final IClientService clientService;
 
-    @PostMapping("/ajouterClient")
-    public Client ajouterClient(@RequestBody Client c) {
-        return clientService.ajouterClient(c);
+    @PostMapping
+    public ClientResponseDto ajouterClient(
+            @Valid @RequestBody ClientRequestDto dto) {
+        return clientService.ajouterClient(dto);
     }
 
     @PutMapping("/modifierClient")
@@ -29,8 +34,9 @@ public class ClientController {
         return clientService.getAllClients();
     }
 
-    @GetMapping("/recupererClient/{id}")
-    public Client getClientById(@PathVariable("id") Long id) {
+    @GetMapping("/{id}")
+    public ClientResponseDto getClientById(
+            @PathVariable("id") Long id) {
         return clientService.getClientById(id);
     }
 

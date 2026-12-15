@@ -1,15 +1,17 @@
+
 package tn.esprit.autolocapi.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Reservation;
+import tn.esprit.autolocapi.dto.response.ReservationResponseDto;
 import tn.esprit.autolocapi.service.IReservationService;
 
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/reservation")
+@RequestMapping("/api/reservations")
 public class ReservationController {
 
     private final IReservationService reservationService;
@@ -24,9 +26,15 @@ public class ReservationController {
         return reservationService.modifierReservation(r);
     }
 
-    @GetMapping("/getAllReservations")
-    public List<Reservation> getAllReservations() {
-        return reservationService.getAllReservations();
+    @GetMapping
+    public List<ReservationResponseDto> getAllReservations() {
+        return reservationService.getAllReservationsDto();
+    }
+
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponseDto> getReservationsByClient(
+            @PathVariable("idClient") Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
     }
 
     @GetMapping("/recupererReservation/{id}")

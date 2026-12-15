@@ -1,6 +1,7 @@
 package tn.esprit.autolocapi.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -33,8 +34,8 @@ public class Agence {
     @JsonIgnore
     private List<Employe> employes;
 
-    @OneToMany(mappedBy = "agence",cascade = CascadeType.ALL)
-    @JsonIgnore
-    private List<Vehicule> vehicules;
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
+    @JsonManagedReference("agence-vehicules")
+    private List<Vehicule> vehicules = new ArrayList<>();
 
 }

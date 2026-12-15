@@ -14,8 +14,6 @@ public class VehiculeController {
 
     private final IVehiculeService vehiculeService;
 
-    /* or
-    private final IVehiculeServiceImp vehiculeServiceImp; */
 
     @PostMapping("/ajouterVehicule")
     public Vehicule ajouterVehicule(@RequestBody Vehicule vehicule) {
@@ -42,4 +40,13 @@ public class VehiculeController {
         vehiculeService.supprimerVehiculeById(id);
     }
 
+    @PutMapping("/affecterEquipement/{idVehicule}/{idEquipement}")
+    public Vehicule affecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.affecterEquipement(idVehicule, idEquipement);
+    }
+
+    @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
+    public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
 }

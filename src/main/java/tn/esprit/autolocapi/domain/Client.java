@@ -25,9 +25,10 @@ public class Client {
     private String nom;
     @Column( nullable = false , length = 50)
     private String prenom;
-    @Column( nullable = false , length = 250)
+    @Column(nullable = true, length = 250)
     private String email;
-    @Column( nullable = false , length = 50)
+
+    @Column(nullable = true, length = 50)
     private String telephone;
     @Column( nullable = false , length = 50)
     private String numPermis;
